@@ -144,7 +144,7 @@ class Score:
     """
     左下に表示するスコアに関するクラス
     """
-    def __init__(self, ):
+    def __init__(self):
         """
         フォントを作るのに必要なsurfaceとrctを設定する
         """
