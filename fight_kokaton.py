@@ -139,8 +139,31 @@ class Bomb:
             self.vy *= -1
         self.rct.move_ip(self.vx, self.vy)
         screen.blit(self.img, self.rct)
-
-
+        
+class Score:
+    """
+    左下に表示するスコアに関するクラス
+    """
+    def __init__(self, ):
+        """
+        フォントを作るのに必要なsurfaceとrctを設定する
+        """
+        self.fonto = pg.font.SysFont(None, 30)
+        self.color = (0, 0, 255) 
+        self.value = "0"
+        self.img = self.fonto.render(self.value, 0, self.color)
+        self.rct = self.img.get_rect()
+        self.rct.center = (100, HEIGHT-50)
+    
+    def update(self, screen: pg.Surface, value: int):
+        """
+        Scoreの値がプラスされたimgを張り付ける
+        引数 screen：画面Surface
+        引数 value : +1済みのself.value
+        """
+        self.img = self.fonto.render("Score:"+value, 0, self.color)      
+        screen.blit(self.img, self.rct)
+        
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
@@ -151,6 +174,7 @@ def main():
     # for i in range(NUM_OF_BOMBS):
     #     bomb = Bomb((255, 0, 0), 10)
     #     bombs.appned(bomb)
+    score = Score()
 
     beam = None  # ゲーム初期化時にはビームは存在しない
     clock = pg.time.Clock()
@@ -180,10 +204,10 @@ def main():
                 if beam.rct.colliderect(bomb.rct):  # 練習2：爆弾とビームの衝突判定
                     beam = None
                     bombs[i] = None
-                    bird.change_img(6, screen)  # 練習3：こうかとん喜びエフェクト
+                    bird.change_img(6, screen)# 練習3：こうかとん喜びエフェクト
+                    score.value=str(int(score.value)+1)
                     pg.display.update()
-                    time.sleep(1)
-        
+                    
         bombs = [bomb for bomb in bombs if bomb is not None]
 
         key_lst = pg.key.get_pressed()
@@ -192,10 +216,10 @@ def main():
             beam.update(screen)
         for bomb in bombs:
             bomb.update(screen)
+        score.update(screen,score.value)
         pg.display.update()
         tmr += 1
         clock.tick(50)
-
 
 if __name__ == "__main__":
     pg.init()
